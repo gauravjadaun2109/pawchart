@@ -29,7 +29,7 @@ export default function HomePage() {
   const mode = getAppMode();
 
   useEffect(() => {
-    void getCurrentProfile().then(setProfile);
+    void getCurrentProfile().then(setProfile).catch(() => setProfile(null));
   }, []);
 
   const handleQuickEnter = async (userId: string) => {
@@ -40,7 +40,12 @@ export default function HomePage() {
 
   return (
     <div className="min-h-dvh">
-      <TopNav profile={profile} onProfileChanged={() => void getCurrentProfile().then(setProfile)} />
+      <TopNav
+        profile={profile}
+        onProfileChanged={() =>
+          void getCurrentProfile().then(setProfile).catch(() => setProfile(null))
+        }
+      />
 
       <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16">
         {/* Hero */}

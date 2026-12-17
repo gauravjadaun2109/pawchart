@@ -120,13 +120,71 @@ export async function getCurrentProfile(): Promise<Profile | null> {
   if (isSupabaseConfigured()) {
     const sb = createSupabaseBrowserClient();
     const { data: userData } = await sb.auth.getUser();
-    if (!userData.user) return null;
-    const { data: profile } = await sb
+    const user = userData.user;
+    if (!user) return null;
+
+    const { data: profile, error: fetchError } = await sb
       .from("profiles")
       .select("*, clinic:clinics(*)")
-      .eq("id", userData.user.id)
-      .single();
-    return (profile as Profile | null) ?? null;
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (fetchError) {
+      throw new Error(`Could not load profile: ${fetchError.message}`);
+    }
+
+    if (profile) {
+      return profile as Profile;
+    }
+
+    // Self-heal: if auth user exists (e.g., created before the DB trigger was installed
+    // or confirmed email after signup) but public.profiles row is missing, create it now.
+    const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+    const rawRole = typeof meta.role === "string" ? meta.role : "owner";
+    const safeRole: UserRole =
+      rawRole === "vet_admin" || rawRole === "vet" || rawRole === "vet_staff"
+        ? rawRole
+        : "owner";
+    const fallbackName =
+      typeof meta.full_name === "string" && meta.full_name.trim()
+        ? meta.full_name.trim()
+        : (user.email ?? "PawChart User").split("@")[0];
+    const fallbackPhone =
+      typeof meta.phone === "string" && meta.phone.trim()
+        ? meta.phone.trim()
+        : `+1${user.id.replace(/\D/g, "").slice(0, 10).padEnd(10, "0")}`;
+    const clinicId =
+      isVetRole(safeRole) && typeof meta.clinic_id === "string" && meta.clinic_id
+        ? meta.clinic_id
+        : null;
+
+    const { error: insertError } = await sb.from("profiles").upsert(
+      {
+        id: user.id,
+        role: safeRole,
+        full_name: fallbackName,
+        phone: fallbackPhone,
+        email: (user.email ?? "").toLowerCase(),
+        clinic_id: clinicId,
+      },
+      { onConflict: "id" }
+    );
+
+    if (insertError) {
+      throw new Error(`Could not create profile: ${insertError.message}`);
+    }
+
+    const { data: createdProfile, error: reloadError } = await sb
+      .from("profiles")
+      .select("*, clinic:clinics(*)")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (reloadError) {
+      throw new Error(`Could not load newly created profile: ${reloadError.message}`);
+    }
+
+    return (createdProfile as Profile | null) ?? null;
   }
 
   const db = loadDemoDb();
