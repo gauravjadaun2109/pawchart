@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f8f7;
+  --bg-surface: #ffffff;
+  --border-subtle: #dde5e3;
+  --text-primary: #0f1f1d;
+  --text-secondary: #4a5d5a;
+  --brand-primary: #0f766e;
+  --brand-primary-hover: #115e59;
+  --brand-tint: #f0fdfa;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Native modal dialog best practices (prevent background scroll chaining without locking body) */
+dialog.paw-dialog {
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 24px 60px -12px rgba(15, 31, 29, 0.28);
+  max-width: min(94vw, 44rem);
+  width: 100%;
+  max-height: min(90dvh, 54rem);
+  margin: auto;
+}
+
+dialog.paw-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.paw-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.paw-dialog::backdrop {
+  background: rgba(15, 31, 29, 0.52);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible form controls: >= 1rem to prevent iOS Safari auto-zoom, >= 48px tap target */
+.paw-input,
+.paw-select,
+.paw-textarea {
+  width: 100%;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid #c9d5d3;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.paw-textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.paw-input:focus-visible,
+.paw-select:focus-visible,
+.paw-textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2.5px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* Defer invalid styling until after user interaction */
+.paw-input:user-invalid,
+.paw-select:user-invalid,
+.paw-textarea:user-invalid {
+  border-color: #be123c;
+  background-color: #fff1f2;
+}
+
+.paw-otp-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-align: center;
+  min-height: 54px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
