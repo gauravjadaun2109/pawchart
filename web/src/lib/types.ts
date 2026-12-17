@@ -47,6 +47,8 @@ export interface Profile {
   email: string;
   clinic_id: string | null;
   clinic?: Clinic | null;
+  avatar_url?: string;
+  address?: string;
 }
 
 export interface MedicationEntry {

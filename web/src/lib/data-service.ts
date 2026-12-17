@@ -134,7 +134,17 @@ export async function getCurrentProfile(): Promise<Profile | null> {
     }
 
     if (profile) {
-      return profile as Profile;
+      const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+      const typed = profile as Profile;
+      return {
+        ...typed,
+        avatar_url:
+          typed.avatar_url ||
+          (typeof meta.avatar_url === "string" ? meta.avatar_url : ""),
+        address:
+          typed.address ||
+          (typeof meta.address === "string" ? meta.address : ""),
+      };
     }
 
     // Self-heal: if auth user exists (e.g., created before the DB trigger was installed
@@ -349,6 +359,97 @@ export async function signOut(): Promise<void> {
     return;
   }
   setDemoSessionUserId(null);
+}
+
+export async function updateCurrentProfile(updates: {
+  full_name: string;
+  phone: string;
+  avatar_url: string;
+  address: string;
+}): Promise<Profile> {
+  const current = await getCurrentProfile();
+  if (!current) throw new Error("You must be signed in to update your account.");
+
+  const trimmedName = updates.full_name.trim();
+  const trimmedPhone = updates.phone.trim();
+  if (!trimmedName) throw new Error("Full name is required.");
+  if (!trimmedPhone) throw new Error("Phone number is required.");
+
+  if (isSupabaseConfigured()) {
+    const sb = createSupabaseBrowserClient();
+
+    // Always mirror into auth user_metadata so avatar & address work even if 0003 migration hasn't been run yet
+    await sb.auth.updateUser({
+      data: {
+        full_name: trimmedName,
+        phone: trimmedPhone,
+        avatar_url: updates.avatar_url,
+        address: updates.address.trim(),
+      },
+    });
+
+    // Attempt full update including optional avatar_url & address columns
+    const { error: fullErr } = await sb
+      .from("profiles")
+      .update({
+        full_name: trimmedName,
+        phone: trimmedPhone,
+        avatar_url: updates.avatar_url,
+        address: updates.address.trim(),
+      })
+      .eq("id", current.id);
+
+    if (fullErr) {
+      // If 0003 migration columns don't exist yet, update core columns cleanly
+      const missingCol =
+        fullErr.message.includes("avatar_url") || fullErr.message.includes("address");
+      if (!missingCol) {
+        throw new Error(fullErr.message);
+      }
+      const { error: baseErr } = await sb
+        .from("profiles")
+        .update({
+          full_name: trimmedName,
+          phone: trimmedPhone,
+        })
+        .eq("id", current.id);
+      if (baseErr) throw new Error(baseErr.message);
+    }
+
+    const refreshed = await getCurrentProfile();
+    if (!refreshed) throw new Error("Unable to reload updated profile.");
+    return refreshed;
+  }
+
+  const db = loadDemoDb();
+  const normalized = normalizePhone(trimmedPhone);
+  if (
+    current.role === "owner" &&
+    db.profiles.some(
+      (p) =>
+        p.id !== current.id &&
+        p.role === "owner" &&
+        normalizePhone(p.phone) === normalized
+    )
+  ) {
+    throw new Error("Another Pet Owner account already uses this phone number.");
+  }
+
+  const idx = db.profiles.findIndex((p) => p.id === current.id);
+  if (idx === -1) throw new Error("Profile not found.");
+
+  db.profiles[idx] = {
+    ...db.profiles[idx],
+    full_name: trimmedName,
+    phone: trimmedPhone,
+    avatar_url: updates.avatar_url,
+    address: updates.address.trim(),
+  };
+  saveDemoDb(db);
+  return {
+    ...db.profiles[idx],
+    clinic: current.clinic ?? null,
+  };
 }
 
 // ============================================================================
