@@ -195,8 +195,10 @@ export interface PatientWorkspaceBundle {
 }
 
 export function normalizePhone(raw: string): string {
-  const digits = raw.replace(/\D/g, "");
+  const trimmed = raw.trim();
+  const digits = trimmed.replace(/\D/g, "");
   if (!digits) return "";
+  if (trimmed.startsWith("+")) return `+${digits}`;
   if (digits.length === 10) return `+1${digits}`;
   return `+${digits}`;
 }

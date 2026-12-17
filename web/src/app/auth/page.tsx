@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, ShieldCheck, Stethoscope, UserRound } from "lucide-react";
+import { PhoneInput } from "@/components/PhoneInput";
 import { TopNav } from "@/components/TopNav";
 import {
   DEMO_QUICK_ACCOUNTS,
@@ -254,17 +255,14 @@ function AuthFormContent() {
                     ? "Verified clinics use this phone number to locate your pets during visits."
                     : "Direct clinic or staff phone number."}
                 </p>
-                <input
+                <PhoneInput
                   id="auth-phone"
                   name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  aria-describedby="phone-hint"
+                  ariaDescribedBy="phone-hint"
                   required
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+1 (415) 555-0199"
-                  className="paw-input"
+                  onChange={setPhone}
+                  placeholder="98765 43210"
                 />
               </div>
             </>

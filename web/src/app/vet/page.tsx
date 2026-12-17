@@ -19,6 +19,7 @@ import {
 import { MedicalRecordModal } from "@/components/MedicalRecordModal";
 import { MedicalTimeline } from "@/components/MedicalTimeline";
 import { ModalDialog } from "@/components/ModalDialog";
+import { PhoneInput } from "@/components/PhoneInput";
 import { TopNav } from "@/components/TopNav";
 import {
   getAppMode,
@@ -384,16 +385,13 @@ export default function VetPortalPage() {
                   <Phone className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
                   <span>Lookup Pet Owner by Phone Number</span>
                 </label>
-                <input
+                <PhoneInput
                   id="owner-phone-search"
                   name="phone"
-                  type="tel"
-                  autoCorrect="off"
-                  value={phoneQuery}
-                  onChange={(e) => setPhoneQuery(e.target.value)}
-                  placeholder="e.g., +1 (415) 555-0134"
-                  className="paw-input"
                   required
+                  value={phoneQuery}
+                  onChange={setPhoneQuery}
+                  placeholder="98765 43210"
                 />
               </div>
               <button

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { ModalDialog } from "./ModalDialog";
+import { PhoneInput } from "./PhoneInput";
 import type {
   MedicationEntry,
   Pet,
@@ -523,14 +524,12 @@ export function PetFormModal({
               <label htmlFor="ec-phone" className="mb-1 block text-sm font-semibold text-slate-800">
                 Emergency Contact Phone
               </label>
-              <input
+              <PhoneInput
                 id="ec-phone"
-                type="tel"
-                autoComplete="tel"
+                name="emergency_contact_phone"
                 value={emergencyContactPhone}
-                onChange={(e) => setEmergencyContactPhone(e.target.value)}
-                placeholder="+1 (415) 555-0199"
-                className="paw-input"
+                onChange={setEmergencyContactPhone}
+                placeholder="98765 43210"
               />
             </div>
           </div>
