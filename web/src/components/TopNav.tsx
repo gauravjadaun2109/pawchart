@@ -125,22 +125,22 @@ export function TopNav({ profile, onProfileChanged }: TopNavProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
               href={profile ? (isVetRole(profile.role) ? "/vet" : "/owner") : "/"}
-              className="flex items-center gap-2.5 text-slate-900"
+              className="flex items-center gap-2.5 text-[#003451]"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-white shadow-xs">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#003451] text-[#bfe37f] shadow-xs">
                 <PawPrint className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <span className="block text-base font-extrabold leading-tight tracking-tight">
+                <span className="block font-serif text-lg font-bold leading-tight tracking-tight">
                   PawChart
                 </span>
                 <span className="block text-[11px] font-medium text-slate-500">
-                  Pet &amp; Veterinary Health Network
+                  Pet &amp; Veterinary Health Portal
                 </span>
               </div>
             </Link>
@@ -342,12 +342,20 @@ export function TopNav({ profile, onProfileChanged }: TopNavProps) {
                 </div>
               </div>
             ) : (
-              <Link
-                href="/auth"
-                className="inline-flex min-h-10 items-center rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800"
-              >
-                Sign in / Register
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/#portal"
+                  className="hidden min-h-10 items-center rounded-full px-4 py-2 text-sm font-semibold text-[#003451] transition hover:bg-slate-100 sm:inline-flex"
+                >
+                  How It Works
+                </Link>
+                <Link
+                  href="/auth"
+                  className="paw-btn-lime inline-flex min-h-10 items-center rounded-full px-5 py-2 text-sm font-bold"
+                >
+                  Sign in / Register
+                </Link>
+              </div>
             )}
           </div>
         </div>

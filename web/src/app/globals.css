@@ -1,22 +1,31 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+}
+
 :root {
   color-scheme: light dark;
 
-  --bg-canvas: light-dark(#f6f8f7, #0b1413);
-  --bg-surface: light-dark(#ffffff, #121f1d);
-  --bg-subtle: light-dark(#f1f5f4, #182927);
-  --bg-elevated: light-dark(#ffffff, #172725);
-  --border-subtle: light-dark(#dde5e3, #253b38);
-  --border-strong: light-dark(#c9d5d3, #33504c);
-  --text-primary: light-dark(#0f1f1d, #edf5f4);
-  --text-secondary: light-dark(#4a5d5a, #a2b8b5);
-  --text-muted: light-dark(#64748b, #869e9a);
-  --brand-primary: light-dark(#0f766e, #14b8a6);
-  --brand-primary-hover: light-dark(#115e59, #0d9488);
-  --brand-tint: light-dark(#f0fdfa, #112c29);
+  --bg-canvas: light-dark(#f8fafb, #08131a);
+  --bg-surface: light-dark(#ffffff, #0e1e28);
+  --bg-subtle: light-dark(#f1f5f7, #142834);
+  --bg-elevated: light-dark(#ffffff, #112430);
+  --border-subtle: light-dark(#e2e8ed, #1f3948);
+  --border-strong: light-dark(#cbd5df, #2c4c5f);
+  --text-primary: light-dark(#003451, #edf5f8);
+  --text-secondary: light-dark(#475b69, #a4bac8);
+  --text-muted: light-dark(#64748b, #859fae);
+  --brand-navy: #003451;
+  --brand-forest: #133d39;
+  --brand-lime: #aee063;
+  --brand-lime-soft: #bfe37f;
+  --brand-lime-hover: #9cd44d;
+  --brand-cyan: #218dcc;
+  --brand-primary: light-dark(#003451, #bfe37f);
 
-  accent-color: var(--brand-primary);
+  accent-color: light-dark(#003451, #aee063);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -30,7 +39,7 @@
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  scroll-behavior: smooth;
 }
 
 body {
@@ -40,14 +49,44 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Signature clinical-editorial dark gradient surface */
+.paw-hero-gradient {
+  background: linear-gradient(135deg, #003451 0%, #0b3e5b 52%, #133d39 100%);
+}
+
+/* Primary vibrant lime CTA button (high contrast with #003451 text) */
+.paw-btn-lime {
+  background: linear-gradient(180deg, #b8e474 0%, #a5d859 100%);
+  color: #003451;
+  border: 1px solid #96cb49;
+  box-shadow: 0 8px 20px -6px rgba(149, 201, 61, 0.45);
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+}
+
+.paw-btn-lime:hover:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(149, 201, 61, 0.55);
+}
+
+.paw-btn-navy {
+  background-color: #003451;
+  color: #ffffff;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.paw-btn-navy:hover:not(:disabled) {
+  background-color: #0b4666;
+}
+
 /* Native modal dialog best practices (prevent background scroll chaining without locking body) */
 dialog.paw-dialog {
   padding: 0;
   border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
+  border-radius: 1.5rem;
   background: var(--bg-elevated);
   color: var(--text-primary);
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 24px 60px -12px rgba(0, 24, 38, 0.45);
   max-width: min(94vw, 44rem);
   width: 100%;
   max-height: min(90dvh, 54rem);
@@ -64,8 +103,8 @@ dialog.paw-dialog:modal {
 }
 
 dialog.paw-dialog::backdrop {
-  background: rgba(8, 16, 15, 0.62);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 24, 38, 0.62);
+  backdrop-filter: blur(5px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -96,7 +135,7 @@ dialog.paw-dialog::backdrop {
 .paw-textarea:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  outline: 2.5px solid var(--brand-primary);
+  outline: 2.5px solid #218dcc;
   outline-offset: 2px;
 }
 
@@ -130,16 +169,11 @@ a:focus-visible {
 }
 
 /* Dark-mode adaptation for shared Tailwind light utility surfaces */
-@media (prefers-color-scheme: dark) {
-  :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
-    --paw-is-dark: 1;
-  }
-}
-
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-white,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-white\/95,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-white\/90,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-white\/80 {
-  background-color: #121f1d !important;
+  background-color: #0e1e28 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-slate-50,
@@ -148,26 +182,27 @@ a:focus-visible {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-slate-50\/50,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-slate-100,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-slate-100\/80 {
-  background-color: #182927 !important;
+  background-color: #142834 !important;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[\#f5fae9\],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-teal-50,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-teal-50\/70,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-teal-50\/50,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-teal-50\/40,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .from-teal-50\/70,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .from-white {
-  background-color: #112a27 !important;
-  --tw-gradient-from: #112a27 !important;
-  --tw-gradient-via: #121f1d !important;
-  --tw-gradient-to: #121f1d !important;
+  background-color: #102a29 !important;
+  --tw-gradient-from: #102a29 !important;
+  --tw-gradient-via: #0e1e28 !important;
+  --tw-gradient-to: #0e1e28 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-emerald-50,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-emerald-50\/50,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-emerald-50\/40,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-emerald-100 {
-  background-color: #0e2c22 !important;
+  background-color: #0e2d25 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-amber-50,
@@ -181,30 +216,36 @@ a:focus-visible {
   background-color: #30131b !important;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .text-\[\#003451\],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-slate-900,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-slate-800 {
-  color: #edf5f4 !important;
+  color: #edf5f8 !important;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .paw-btn-lime,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .paw-btn-lime * {
+  color: #003451 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-slate-700,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-slate-600 {
-  color: #b4c7c4 !important;
+  color: #b4c8d4 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-slate-500 {
-  color: #88a09c !important;
+  color: #88a2b2 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-teal-950,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-teal-900,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-teal-800,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-teal-700 {
-  color: #5eead4 !important;
+  color: #bfe37f !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-emerald-900,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-emerald-800 {
-  color: #6ee7b7 !important;
+  color: #86efac !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .text-amber-950,
@@ -221,15 +262,17 @@ a:focus-visible {
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .border-slate-200,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .border-slate-200\/90,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .border-slate-200\/80,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .border-slate-300,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .border-slate-100,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .divide-slate-100 > :not(:first-child) {
-  border-color: #253b38 !important;
+  border-color: #1f3948 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .border-teal-200,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .border-teal-200\/80 {
-  border-color: #1f4f49 !important;
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .border-teal-200\/80,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .border-\[\#c9e58f\] {
+  border-color: #274f48 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .border-emerald-200 {
@@ -247,15 +290,16 @@ a:focus-visible {
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .ring-slate-200 {
-  --tw-ring-color: #253b38 !important;
+  --tw-ring-color: #1f3948 !important;
 }
 
-/* Mirror the exact same dark surfaces when System preference is dark & meta is "light dark" */
+/* Mirror dark surfaces when System preference is dark & meta is "light dark" */
 @media (prefers-color-scheme: dark) {
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-white,
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-white\/95,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-white\/90,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-white\/80 {
-    background-color: #121f1d !important;
+    background-color: #0e1e28 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-slate-50,
@@ -264,26 +308,27 @@ a:focus-visible {
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-slate-50\/50,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-slate-100,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-slate-100\/80 {
-    background-color: #182927 !important;
+    background-color: #142834 !important;
   }
 
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-\[\#f5fae9\],
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-teal-50,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-teal-50\/70,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-teal-50\/50,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-teal-50\/40,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .from-teal-50\/70,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .from-white {
-    background-color: #112a27 !important;
-    --tw-gradient-from: #112a27 !important;
-    --tw-gradient-via: #121f1d !important;
-    --tw-gradient-to: #121f1d !important;
+    background-color: #102a29 !important;
+    --tw-gradient-from: #102a29 !important;
+    --tw-gradient-via: #0e1e28 !important;
+    --tw-gradient-to: #0e1e28 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-emerald-50,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-emerald-50\/50,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-emerald-50\/40,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-emerald-100 {
-    background-color: #0e2c22 !important;
+    background-color: #0e2d25 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-amber-50,
@@ -297,30 +342,36 @@ a:focus-visible {
     background-color: #30131b !important;
   }
 
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-\[\#003451\],
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-slate-900,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-slate-800 {
-    color: #edf5f4 !important;
+    color: #edf5f8 !important;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .paw-btn-lime,
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .paw-btn-lime * {
+    color: #003451 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-slate-700,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-slate-600 {
-    color: #b4c7c4 !important;
+    color: #b4c8d4 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-slate-500 {
-    color: #88a09c !important;
+    color: #88a2b2 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-teal-950,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-teal-900,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-teal-800,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-teal-700 {
-    color: #5eead4 !important;
+    color: #bfe37f !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-emerald-900,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-emerald-800 {
-    color: #6ee7b7 !important;
+    color: #86efac !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-amber-950,
@@ -337,15 +388,17 @@ a:focus-visible {
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-slate-200,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-slate-200\/90,
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-slate-200\/80,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-slate-300,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-slate-100,
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .divide-slate-100 > :not(:first-child) {
-    border-color: #253b38 !important;
+    border-color: #1f3948 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-teal-200,
-  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-teal-200\/80 {
-    border-color: #1f4f49 !important;
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-teal-200\/80,
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-\[\#c9e58f\] {
+    border-color: #274f48 !important;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-emerald-200 {
@@ -363,6 +416,6 @@ a:focus-visible {
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light dark"]) .ring-slate-200 {
-    --tw-ring-color: #253b38 !important;
+    --tw-ring-color: #1f3948 !important;
   }
 }

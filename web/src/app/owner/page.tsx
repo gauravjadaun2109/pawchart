@@ -281,36 +281,38 @@ export default function OwnerPortalPage() {
           </div>
         ) : null}
 
-        {/* Header + Tabs */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
-              User1 • Pet Owner Portal
-            </span>
-            <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              {profile.full_name}&apos;s Pet Family
-            </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Lookup Phone:{" "}
-              <code className="rounded-md bg-slate-200/70 px-2 py-0.5 font-mono text-xs font-bold text-slate-900">
-                {profile.phone}
-              </code>{" "}
-              • {pets.length} registered pet{pets.length === 1 ? "" : "s"}
-            </p>
-          </div>
+        {/* Header Hero Card */}
+        <section className="paw-hero-gradient rounded-3xl p-6 text-white shadow-lg sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#bfe37f]">
+                User1 • Pet Owner Portal
+              </span>
+              <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {profile.full_name}&apos;s Pet Family
+              </h1>
+              <p className="mt-1.5 text-sm text-slate-200">
+                Lookup Phone:{" "}
+                <code className="rounded-md bg-white/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#bfe37f]">
+                  {profile.phone}
+                </code>{" "}
+                • {pets.length} registered pet{pets.length === 1 ? "" : "s"}
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setEditingPet(null);
-              setPetModalOpen(true);
-            }}
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-teal-800"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Register New Pet</span>
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => {
+                setEditingPet(null);
+                setPetModalOpen(true);
+              }}
+              className="paw-btn-lime inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Register New Pet</span>
+            </button>
+          </div>
+        </section>
 
         {/* Navigation Tabs */}
         <nav
@@ -320,10 +322,10 @@ export default function OwnerPortalPage() {
           <button
             type="button"
             onClick={() => setActiveTab("pets")}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-bold transition ${
               activeTab === "pets"
-                ? "bg-teal-700 text-white shadow-xs"
-                : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-[#003451] text-white shadow-xs"
+                : "bg-white text-[#003451] ring-1 ring-slate-200 hover:bg-slate-50"
             }`}
           >
             <HeartPulse className="h-4 w-4" aria-hidden="true" />
@@ -332,10 +334,10 @@ export default function OwnerPortalPage() {
           <button
             type="button"
             onClick={() => setActiveTab("access")}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-bold transition ${
               activeTab === "access"
-                ? "bg-teal-700 text-white shadow-xs"
-                : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-[#003451] text-white shadow-xs"
+                : "bg-white text-[#003451] ring-1 ring-slate-200 hover:bg-slate-50"
             }`}
           >
             <QrCode className="h-4 w-4" aria-hidden="true" />
@@ -347,10 +349,10 @@ export default function OwnerPortalPage() {
           <button
             type="button"
             onClick={() => setActiveTab("audit")}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-bold transition ${
               activeTab === "audit"
-                ? "bg-teal-700 text-white shadow-xs"
-                : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-[#003451] text-white shadow-xs"
+                : "bg-white text-[#003451] ring-1 ring-slate-200 hover:bg-slate-50"
             }`}
           >
             <History className="h-4 w-4" aria-hidden="true" />

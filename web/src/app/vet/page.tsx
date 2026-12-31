@@ -351,38 +351,41 @@ export default function VetPortalPage() {
         </div>
 
         {/* Clinic Header + Search Bar */}
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
-                  User2 • Verified Clinic Portal
-                </span>
-                {profile.clinic?.is_verified ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    Verified • {profile.clinic.license_number}
+        <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg">
+          <div className="paw-hero-gradient px-6 py-5 text-white sm:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#bfe37f]">
+                    User2 • Verified Clinic Portal
                   </span>
-                ) : null}
+                  {profile.clinic?.is_verified ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#bfe37f]/20 px-2.5 py-0.5 text-xs font-bold text-[#bfe37f] ring-1 ring-[#bfe37f]/40">
+                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      Verified • {profile.clinic.license_number}
+                    </span>
+                  ) : null}
+                </div>
+                <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-white">
+                  {profile.clinic?.name ?? "Veterinary Workspace"}
+                </h1>
               </div>
-              <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">
-                {profile.clinic?.name ?? "Veterinary Workspace"}
-              </h1>
+              <p className="text-xs text-slate-200">
+                Every lookup and chart edit is automatically logged in the Pet Owner&apos;s audit
+                trail.
+              </p>
             </div>
-            <p className="text-xs text-slate-500">
-              Every lookup and chart edit is automatically logged in the Pet Owner&apos;s audit
-              trail.
-            </p>
           </div>
 
-          <search className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[1.35fr_1fr]">
+          <div className="p-6 sm:px-8">
+          <search className="grid grid-cols-1 gap-4 lg:grid-cols-[1.35fr_1fr]">
             <form onSubmit={handlePhoneSearch} className="flex flex-col gap-2 sm:flex-row sm:items-end">
               <div className="flex-1">
                 <label
                   htmlFor="owner-phone-search"
-                  className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700"
+                  className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#003451]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5 text-[#218dcc]" aria-hidden="true" />
                   <span>Lookup Pet Owner by Phone Number</span>
                 </label>
                 <PhoneInput
@@ -397,7 +400,7 @@ export default function VetPortalPage() {
               <button
                 type="submit"
                 disabled={searching}
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-teal-800 disabled:opacity-60"
+                className="paw-btn-lime inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold disabled:opacity-60"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
                 <span>Find Owner</span>
@@ -411,9 +414,9 @@ export default function VetPortalPage() {
               <div className="flex-1">
                 <label
                   htmlFor="pet-pass-search"
-                  className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700"
+                  className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#003451]"
                 >
-                  <QrCode className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                  <QrCode className="h-3.5 w-3.5 text-[#218dcc]" aria-hidden="true" />
                   <span>Or Check In via QR Pet Pass Code</span>
                 </label>
                 <input
@@ -433,7 +436,7 @@ export default function VetPortalPage() {
               <button
                 type="submit"
                 disabled={searching}
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-60"
+                className="paw-btn-navy inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold disabled:opacity-60"
               >
                 <QrCode className="h-4 w-4" aria-hidden="true" />
                 <span>Check In</span>
@@ -449,6 +452,7 @@ export default function VetPortalPage() {
               {lookupError}
             </div>
           ) : null}
+          </div>
         </section>
 
         {/* Main Workspace Split: Recent Patients + Active Patient Chart */}
@@ -559,7 +563,7 @@ export default function VetPortalPage() {
                           setEditingRecord(null);
                           setRecordModalOpen(true);
                         }}
-                        className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-teal-800"
+                        className="paw-btn-lime inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold"
                       >
                         <ClipboardPlus className="h-4 w-4" aria-hidden="true" />
                         <span>Add Medical Record</span>
