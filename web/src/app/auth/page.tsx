@@ -118,7 +118,7 @@ function AuthFormContent() {
               <p className="mt-3 text-sm leading-relaxed text-slate-200">
                 {tab === "signin"
                   ? "Access your Pet Owner dashboard or Verified Veterinary Clinic workspace securely."
-                  : "Register as a Pet Owner (User1) to manage your pets, or as Verified Clinic Staff (User2) to look up charts and publish medical updates."}
+                  : "Register as a Pawrent to manage your pets, or as a Verified Pawctor (vet & clinic staff) to look up charts and publish medical updates."}
               </p>
 
               <ul className="mt-6 space-y-3 text-xs text-slate-100">
@@ -217,7 +217,7 @@ function AuthFormContent() {
                           className="sr-only"
                         />
                         <UserRound className="h-4 w-4" aria-hidden="true" />
-                        <span>Pet Owner</span>
+                        <span>Pawrent</span>
                       </label>
                       <label
                         className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border p-3.5 text-sm font-bold transition ${
@@ -234,7 +234,7 @@ function AuthFormContent() {
                           className="sr-only"
                         />
                         <Stethoscope className="h-4 w-4" aria-hidden="true" />
-                        <span>Vet / Staff</span>
+                        <span>Pawctor</span>
                       </label>
                     </div>
                   </fieldset>

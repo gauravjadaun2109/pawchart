@@ -357,7 +357,7 @@ export default function VetPortalPage() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#bfe37f]">
-                    User2 • Verified Clinic Portal
+                    Pawctor • Verified Clinic Portal
                   </span>
                   {profile.clinic?.is_verified ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#bfe37f]/20 px-2.5 py-0.5 text-xs font-bold text-[#bfe37f] ring-1 ring-[#bfe37f]/40">

@@ -1,5 +1,5 @@
 -- PawChart Initial Schema — PostgreSQL / Supabase
--- Supports User1 (Pet Owners) & User2 (Verified Veterinary Clinics & Staff)
+-- Supports Pawrent (Pet Owners) & Pawctor (Verified Veterinary Clinics & Staff)
 -- Designed to serve both Next.js Web and future iOS clients via RLS + RPCs.
 
 create extension if not exists pgcrypto;
@@ -136,7 +136,7 @@ create table if not exists public.medical_records (
 create index if not exists idx_medical_records_pet_date on public.medical_records (pet_id, visit_date desc);
 create index if not exists idx_medical_records_clinic on public.medical_records (clinic_id);
 
--- Separate table for clinic-only private clinical notes so RLS strictly isolates them from User1
+-- Separate table for clinic-only private clinical notes so RLS strictly isolates them from Pawrent
 create table if not exists public.medical_record_private_notes (
   id uuid primary key default gen_random_uuid(),
   medical_record_id uuid not null unique references public.medical_records (id) on delete cascade,
@@ -358,7 +358,7 @@ create policy "records_vet_update_own_clinic"
     )
   );
 
--- Private Clinic Notes (STRICTLY invisible to User1)
+-- Private Clinic Notes (STRICTLY invisible to Pawrent)
 create policy "private_notes_clinic_only"
   on public.medical_record_private_notes for all to authenticated
   using (clinic_id = public.current_user_clinic_id())
@@ -409,7 +409,7 @@ create trigger trg_audit_medical_records
 -- 6. SECURITY DEFINER RPCs FOR PHONE LOOKUP & CONSENT FLOWS
 -- ============================================================================
 
--- Step 1: Verified clinic searches User1 by phone number.
+-- Step 1: Verified clinic searches Pawrent by phone number.
 -- Returns ONLY minimal preview unless an active grant already exists.
 create or replace function public.lookup_owner_by_phone(p_phone text)
 returns jsonb
@@ -486,7 +486,7 @@ begin
 end;
 $$;
 
--- Step 2A: Request OTP approval from User1
+-- Step 2A: Request OTP approval from Pawrent
 create or replace function public.request_clinic_otp_access(p_owner_id uuid)
 returns jsonb
 language plpgsql
@@ -528,7 +528,7 @@ begin
 end;
 $$;
 
--- Step 2A (Vet verifies OTP read aloud by User1)
+-- Step 2A (Pawctor verifies OTP read aloud by Pawrent)
 create or replace function public.verify_clinic_otp_access(p_grant_id uuid, p_otp text)
 returns jsonb
 language plpgsql
@@ -575,7 +575,7 @@ begin
 end;
 $$;
 
--- Step 2A-alt (User1 approves directly from Owner portal)
+-- Step 2A-alt (Pawrent approves directly from Owner portal)
 create or replace function public.approve_clinic_grant_as_owner(p_grant_id uuid)
 returns jsonb
 language plpgsql

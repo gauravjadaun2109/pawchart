@@ -286,7 +286,7 @@ export default function OwnerPortalPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#bfe37f]">
-                User1 • Pet Owner Portal
+                Pawrent • Pet Owner Portal
               </span>
               <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 {profile.full_name}&apos;s Pet Family

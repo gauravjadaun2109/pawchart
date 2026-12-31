@@ -94,19 +94,19 @@ export function resetDemoDatabase(): void {
 export const DEMO_QUICK_ACCOUNTS = [
   {
     id: DEMO_OWNER_MAYA_ID,
-    label: "Maya Patel (User1 — Pet Owner)",
+    label: "Maya Patel (Pawrent — Pet Owner)",
     detail: "+1 (415) 555-0134 • 2 pets (Milo & Luna)",
     role: "owner" as UserRole,
   },
   {
     id: DEMO_VET_ELENA_ID,
-    label: "Dr. Elena Vance (User2 — Primary Vet)",
+    label: "Dr. Elena Vance (Pawctor — Primary Vet)",
     detail: "Oakridge Veterinary • Already has active access to Maya",
     role: "vet" as UserRole,
   },
   {
     id: DEMO_VET_MARCUS_ID,
-    label: "Dr. Marcus Chen (User2 — ER Vet)",
+    label: "Dr. Marcus Chen (Pawctor — ER Vet)",
     detail: "Harbor 24/7 Pet ER • No grant yet (great for testing OTP/QR/Emergency)",
     role: "vet_admin" as UserRole,
   },
@@ -453,7 +453,7 @@ export async function updateCurrentProfile(updates: {
 }
 
 // ============================================================================
-// USER 1 (PET OWNER) OPERATIONS
+// PAWRENT (PET OWNER) OPERATIONS
 // ============================================================================
 
 export async function getOwnerDashboardData(): Promise<{
@@ -538,7 +538,7 @@ export async function getOwnerDashboardData(): Promise<{
 
   const recordsByPetId: Record<string, MedicalRecord[]> = {};
   for (const pet of pets) {
-    // Strictly omit private_clinic_notes for User1 (mirrors Supabase RLS)
+    // Strictly omit private_clinic_notes for Pawrent (mirrors Supabase RLS)
     recordsByPetId[pet.id] = db.records
       .filter((r) => r.pet_id === pet.id)
       .sort((a, b) => b.visit_date.localeCompare(a.visit_date))
@@ -719,7 +719,7 @@ export async function revokeClinicGrant(grantId: string): Promise<void> {
 }
 
 // ============================================================================
-// USER 2 (VET & CLINIC STAFF) OPERATIONS
+// PAWCTOR (VET & CLINIC STAFF) OPERATIONS
 // ============================================================================
 
 function requireVerifiedVet(profile: Profile | null): asserts profile is Profile & {

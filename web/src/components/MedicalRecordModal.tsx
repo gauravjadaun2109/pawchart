@@ -500,7 +500,7 @@ export function MedicalRecordModal({
               htmlFor="discharge-summary"
               className="mb-1 block text-sm font-bold text-teal-950"
             >
-              Pet-Parent Discharge Summary (Shared with User1)
+              Pawrent Discharge Summary (Shared with Pawrent)
             </label>
             <p className="mb-2 text-xs text-teal-800/80">
               Plain-English takeaway shown prominently on the owner&apos;s app.
@@ -520,7 +520,7 @@ export function MedicalRecordModal({
               className="mb-1 flex items-center gap-1.5 text-sm font-bold text-slate-900"
             >
               <Lock className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
-              <span>Clinic-Only Private Notes (Hidden from User1)</span>
+              <span>Clinic-Only Private Notes (Hidden from Pawrent)</span>
             </label>
             <p className="mb-2 text-xs text-slate-600">
               Stored in an isolated RLS table visible exclusively to your clinic.

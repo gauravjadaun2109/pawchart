@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "Can pet owners see internal clinic notes written by vets?",
-    a: "No. When a vet publishes a visit record, they fill out a Pet-Parent Discharge Summary (shared cleanly with User1 along with prescriptions, vitals, and vaccine dates) and an optional Clinic-Only Private Note stored in a separate Row-Level Security table accessible exclusively to that clinic.",
+    a: "No. When a Pawctor publishes a visit record, they fill out a Pawrent Discharge Summary (shared cleanly with the Pawrent along with prescriptions, vitals, and vaccine dates) and an optional Clinic-Only Private Note stored in a separate Row-Level Security table accessible exclusively to that clinic.",
   },
   {
     q: "Can I manage multiple pets under one Pet Owner account?",
@@ -148,9 +148,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200">
-              Pet owners (<strong className="text-white">User1</strong>) register complete medical
+              Pet owners (<strong className="text-white">Pawrent</strong>) register complete medical
               and behavioral profiles once. Verified clinics (
-              <strong className="text-white">User2</strong>) look up records by phone number or QR
+              <strong className="text-white">Pawctor</strong>) look up records by phone number or QR
               Pet Pass, verify consent, and publish structured SOAP notes, vaccines, and discharge
               summaries.
             </p>
@@ -186,14 +186,14 @@ export default function HomePage() {
                     className="paw-btn-lime inline-flex min-h-12 items-center gap-2 rounded-full px-7 py-3 text-sm font-bold"
                   >
                     <UserRound className="h-4 w-4" aria-hidden="true" />
-                    <span>Pet Owner Portal (User1)</span>
+                    <span>Pawrent Portal</span>
                   </Link>
                   <Link
                     href="/auth?role=vet"
                     className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20"
                   >
                     <Stethoscope className="h-4 w-4 text-[#bfe37f]" aria-hidden="true" />
-                    <span>Vet &amp; Staff Portal (User2)</span>
+                    <span>Pawctor Portal</span>
                   </Link>
                 </>
               )}
@@ -229,7 +229,7 @@ export default function HomePage() {
                     <HeartPulse className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-white">Pet Owner / Parent (User1)</p>
+                    <p className="text-sm font-bold text-white">Pawrent (Pet Owner)</p>
                     <p className="mt-0.5 text-xs text-slate-200">
                       Register pets, display QR Pet Pass, approve clinic OTPs &amp; review medical
                       history.
@@ -251,7 +251,7 @@ export default function HomePage() {
                     <Stethoscope className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-white">Vet &amp; Clinic Staff (User2)</p>
+                    <p className="text-sm font-bold text-white">Pawctor (Vet &amp; Clinic Staff)</p>
                     <p className="mt-0.5 text-xs text-slate-200">
                       Search by owner phone or QR Pass, view allergy alerts &amp; publish SOAP /
                       vaccine records.
@@ -447,7 +447,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <span className="rounded-full border border-[#c9e58f] bg-[#f5fae9] px-3 py-1 text-xs font-bold text-[#003451]">
-                    User1 &amp; User2
+                    Pawrent &amp; Pawctor
                   </span>
                 </div>
 
@@ -467,7 +467,7 @@ export default function HomePage() {
                       }`}
                     >
                       <UserRound className="h-4 w-4" aria-hidden="true" />
-                      <span>Pet Owner (User1)</span>
+                      <span>Pawrent</span>
                     </button>
                     <button
                       type="button"
@@ -479,12 +479,12 @@ export default function HomePage() {
                       }`}
                     >
                       <Stethoscope className="h-4 w-4" aria-hidden="true" />
-                      <span>Vet / Staff (User2)</span>
+                      <span>Pawctor</span>
                     </button>
                   </div>
                 </div>
 
-                {/* Contextual Selector: Species Pills for User1 OR Staff Role Pills for User2 */}
+                {/* Contextual Selector: Species Pills for Pawrent OR Staff Role Pills for Pawctor */}
                 {portalRole === "owner" ? (
                   <div className="mt-5">
                     <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -725,12 +725,12 @@ export default function HomePage() {
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/owner" className="text-slate-200 transition hover:text-[#bfe37f]">
-                  Pet Owner Portal (User1)
+                  Pawrent Portal (Pet Owner)
                 </Link>
               </li>
               <li>
                 <Link href="/vet" className="text-slate-200 transition hover:text-[#bfe37f]">
-                  Vet &amp; Staff Portal (User2)
+                  Pawctor Portal (Vet &amp; Staff)
                 </Link>
               </li>
               <li>

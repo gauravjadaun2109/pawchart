@@ -19,7 +19,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "PawChart — Portable Pet Health Records for Owners & Vets",
   description:
-    "Unified pet medical records connecting pet parents (User1) and verified veterinary clinics (User2) with consent-based phone lookup, QR Pet Pass, and full audit trails.",
+    "Unified pet medical records connecting Pawrents (pet parents) and verified Pawctors (veterinary clinics & staff) with consent-based phone lookup, QR Pet Pass, and full audit trails.",
 };
 
 export const viewport: Viewport = {

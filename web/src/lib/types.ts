@@ -142,7 +142,7 @@ export interface MedicalRecord {
   vaccine_details: VaccineDetails | null;
   prescriptions: PrescriptionItem[];
   discharge_summary: string;
-  /** Strictly populated ONLY when the viewer belongs to `clinic_id` (hidden from User1). */
+  /** Strictly populated ONLY when the viewer belongs to `clinic_id` (hidden from Pawrent). */
   private_clinic_notes?: string;
   created_at: string;
   updated_at: string;

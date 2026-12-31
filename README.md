@@ -4,12 +4,12 @@ Dual-interface veterinary & pet-parent platform built with **Next.js (App Router
 
 ## Architecture
 
-- **`User1` — Pet Owner Portal (`/owner`)**
+- **`Pawrent` — Pet Owner Portal (`/owner`)**
   - Register & manage multiple pets (Identity, DOB/estimated age, spay/neuter status, microchip, blood type, allergies, known conditions, ongoing medications, diet, behavioral/handling notes, insurance, emergency contact).
   - Scannable **QR Pet Pass** + human-readable check-in token per pet.
   - Approve or deny incoming clinic OTP access requests, and revoke any clinic's access immediately.
   - Immutable **Privacy & Audit Log** recording every phone lookup, consent grant, emergency override, and medical record change.
-- **`User2` — Verified Vet & Staff Portal (`/vet`)**
+- **`Pawctor` — Verified Vet & Staff Portal (`/vet`)**
   - Search Pet Owners by **phone number** or **QR Pet Pass code**.
   - **Consent Gate** on first clinic visit: **6-digit Owner OTP**, **QR Pet Pass**, or a **logged 24-hour Emergency Break-Glass Override** (with mandatory clinical reason).
   - Pinned **Critical Alerts Banner** for drug/food allergies and behavioral handling warnings.
